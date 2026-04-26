@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dsgjftksbcm20"
+path="res://.godot/imported/mamomo - Follow The Light.mp3-cb1241c97baa8090605f2720904931d6.mp3str"
+
+[deps]
+
+source_file="res://Scenes/Battle/Audio/Music/mamomo - Follow The Light.mp3"
+dest_files=["res://.godot/imported/mamomo - Follow The Light.mp3-cb1241c97baa8090605f2720904931d6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

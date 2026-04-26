@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://phnf0ei1h4fb"]
+
+[ext_resource type="Script" path="res://Scenes/PlayerOverworld/Scripts/player_overworld.gd" id="1_xw5el"]
+[ext_resource type="Texture2D" uid="uid://bg57l0imaty0m" path="res://AtastriaIcon.png" id="2_nu3g7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xywjg"]
+size = Vector2(358, 314)
+
+[node name="PlayerOverworld" type="CharacterBody2D"]
+script = ExtResource("1_xw5el")
+
+[node name="PlaceholderSprite" type="Sprite2D" parent="."]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_nu3g7")
+
+[node name="Hitbox" type="CollisionShape2D" parent="."]
+position = Vector2(3, -8)
+shape = SubResource("RectangleShape2D_xywjg")

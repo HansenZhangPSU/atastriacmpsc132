@@ -1,0 +1,211 @@
+[gd_scene load_steps=21 format=3 uid="uid://twwibw46ydrb"]
+
+[ext_resource type="Script" path="res://Scenes/MainMenu/Scripts/main_menu.gd" id="1_4ehow"]
+[ext_resource type="Texture2D" uid="uid://brhnx0rumpkj4" path="res://Scenes/MainMenu/Sprites/AtastriaLogo.png" id="2_6ycw6"]
+[ext_resource type="Texture2D" uid="uid://dmxygu0h7x021" path="res://Scenes/MainMenu/Sprites/724356.png" id="2_c4sra"]
+[ext_resource type="FontFile" uid="uid://dxsrbg2luv5pt" path="res://Fonts/PlayfairDisplay-VariableFont_wght.ttf" id="3_hfd0m"]
+[ext_resource type="Script" path="res://Scenes/MainMenu/bg.gd" id="3_qey1k"]
+[ext_resource type="Texture2D" uid="uid://bbujily22jbjt" path="res://Scenes/MainMenu/Sprites/upscalemedia-transformed.png" id="4_502qt"]
+[ext_resource type="Script" path="res://Scenes/MainMenu/transition.gd" id="4_b833w"]
+[ext_resource type="Script" path="res://Scenes/MainMenu/atastria_logo.gd" id="5_eghq6"]
+[ext_resource type="Script" path="res://Scenes/MainMenu/mascot_placeholder.gd" id="5_fs0f2"]
+[ext_resource type="Script" path="res://Scenes/MainMenu/create_sets.gd" id="7_cudnh"]
+[ext_resource type="Script" path="res://Scenes/MainMenu/battle.gd" id="8_fe7q5"]
+[ext_resource type="AudioStream" uid="uid://b6qqeanntcc2g" path="res://Scenes/MainMenu/Audio/Music/運命の羅針盤に導かれて.mp3" id="10_31xlc"]
+[ext_resource type="Script" path="res://Scenes/MainMenu/bgm.gd" id="11_ky8m4"]
+[ext_resource type="AudioStream" uid="uid://drsyc7frm38b6" path="res://Scenes/MainMenu/Audio/SFX/click_003.ogg" id="12_5dpj0"]
+[ext_resource type="Script" path="res://Scenes/MainMenu/camera.gd" id="12_ylo5c"]
+[ext_resource type="Script" path="res://Scenes/MainMenu/click.gd" id="13_4thpj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bibsv"]
+bg_color = Color(0.0745098, 0.0901961, 0.239216, 0.239216)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_28x2r"]
+bg_color = Color(0.898039, 0.913725, 0.984314, 0.854902)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wjudt"]
+bg_color = Color(0.686644, 0.72999, 0.95189, 0.854902)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tebkj"]
+bg_color = Color(1, 1, 1, 0.854902)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_4ehow")
+
+[node name="Bg" type="TextureRect" parent="."]
+offset_left = -2958.0
+offset_top = -256.0
+offset_right = 2802.0
+offset_bottom = 2984.0
+texture = ExtResource("2_c4sra")
+script = ExtResource("3_qey1k")
+
+[node name="MascotPlaceholder" type="Sprite2D" parent="."]
+position = Vector2(1417, 634)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("4_502qt")
+script = ExtResource("5_fs0f2")
+
+[node name="LogoPanel" type="Panel" parent="."]
+offset_left = 68.0
+offset_top = 110.0
+offset_right = 1071.0
+offset_bottom = 477.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bibsv")
+script = ExtResource("5_eghq6")
+
+[node name="AtastriaLogo" type="Sprite2D" parent="LogoPanel"]
+position = Vector2(500, 173)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("2_6ycw6")
+
+[node name="CreateSets" type="Button" parent="."]
+offset_left = 348.0
+offset_top = 556.0
+offset_right = 788.0
+offset_bottom = 636.0
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_pressed_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("3_hfd0m")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxFlat_28x2r")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wjudt")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tebkj")
+text = "Create Sets"
+script = ExtResource("7_cudnh")
+
+[node name="Battle" type="Button" parent="."]
+offset_left = 341.0
+offset_top = 702.0
+offset_right = 781.0
+offset_bottom = 782.0
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_pressed_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("3_hfd0m")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxFlat_28x2r")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wjudt")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tebkj")
+text = "Battle!"
+script = ExtResource("8_fe7q5")
+
+[node name="Close Game" type="Button" parent="."]
+offset_left = 31.0
+offset_top = 1029.0
+offset_right = 239.0
+offset_bottom = 1082.0
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_pressed_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("3_hfd0m")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/hover = SubResource("StyleBoxFlat_28x2r")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wjudt")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tebkj")
+text = "Close game"
+script = ExtResource("8_fe7q5")
+
+[node name="VersionLabel" type="Label" parent="."]
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 256.0
+offset_bottom = 55.0
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_hfd0m")
+theme_override_font_sizes/font_size = 35
+text = "CMPSC 132 Final Project Build v0.0.1"
+
+[node name="CreditsLabel" type="Label" parent="."]
+offset_left = 1173.0
+offset_top = 1016.0
+offset_right = 1740.0
+offset_bottom = 1063.0
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_hfd0m")
+theme_override_font_sizes/font_size = 35
+text = "Credit @ WASU Art (Placeholder Asset)"
+
+[node name="BGM" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_31xlc")
+volume_db = -80.0
+autoplay = true
+script = ExtResource("11_ky8m4")
+
+[node name="SFX" type="Node" parent="."]
+
+[node name="Click" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("12_5dpj0")
+volume_db = 15.0
+script = ExtResource("13_4thpj")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(969, 548)
+script = ExtResource("12_ylo5c")
+
+[node name="Opening" type="Timer" parent="Camera2D"]
+one_shot = true
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Transition" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_b833w")
+
+[node name="BlueBG" type="ColorRect" parent="CanvasLayer/Transition"]
+layout_mode = 0
+offset_left = -10.0
+offset_top = 1086.0
+offset_right = 1912.0
+offset_bottom = 2166.0
+color = Color(0.164706, 0.188235, 0.439216, 1)
+
+[node name="WhiteBG" type="ColorRect" parent="CanvasLayer/Transition"]
+layout_mode = 0
+offset_left = -10.0
+offset_top = 1086.0
+offset_right = 1926.0
+offset_bottom = 2166.0
+
+[node name="CD" type="Timer" parent="CanvasLayer/Transition"]
+one_shot = true
+
+[node name="AtastriaLogo" type="Sprite2D" parent="CanvasLayer/Transition"]
+modulate = Color(0.194545, 0.14208, 0.437632, 1)
+position = Vector2(953, 1565)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_6ycw6")
+
+[connection signal="pressed" from="CreateSets" to="." method="_on_create_sets_pressed"]
+[connection signal="pressed" from="CreateSets" to="BGM" method="_on_create_sets_pressed"]
+[connection signal="pressed" from="Battle" to="." method="_on_battle_pressed"]
+[connection signal="pressed" from="Battle" to="BGM" method="_on_battle_pressed"]
+[connection signal="pressed" from="Close Game" to="." method="_on_close_game_pressed"]
+[connection signal="finished" from="BGM" to="BGM" method="_on_finished"]
+[connection signal="timeout" from="Camera2D/Opening" to="Camera2D" method="_on_opening_timeout"]
+[connection signal="timeout" from="CanvasLayer/Transition/CD" to="." method="_on_cd_timeout"]

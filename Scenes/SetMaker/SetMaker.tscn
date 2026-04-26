@@ -1,0 +1,280 @@
+[gd_scene load_steps=19 format=3 uid="uid://c85uetnuu3xcn"]
+
+[ext_resource type="Script" path="res://Scenes/SetMaker/Scripts/set_maker.gd" id="1_jgbic"]
+[ext_resource type="Texture2D" uid="uid://dmxygu0h7x021" path="res://Scenes/MainMenu/Sprites/724356.png" id="2_w2ujs"]
+[ext_resource type="FontFile" uid="uid://dxsrbg2luv5pt" path="res://Fonts/PlayfairDisplay-VariableFont_wght.ttf" id="2_wfcya"]
+[ext_resource type="Script" path="res://Scenes/MainMenu/bg.gd" id="3_x3s35"]
+[ext_resource type="Script" path="res://Scenes/MainMenu/transition.gd" id="3_xhqvd"]
+[ext_resource type="Script" path="res://Scenes/SetMaker/view_sets.gd" id="4_uiwe7"]
+[ext_resource type="AudioStream" uid="uid://biq7h1nx61ysq" path="res://Scenes/SetMaker/Audio/Music/Mitsukiyo - Yuujou Record.mp3" id="5_mfmhg"]
+[ext_resource type="Script" path="res://Scenes/SetMaker/bgm.gd" id="5_xyf4m"]
+[ext_resource type="Script" path="res://Scenes/SetMaker/edit_sets.gd" id="6_hnnig"]
+[ext_resource type="Texture2D" uid="uid://brhnx0rumpkj4" path="res://Scenes/MainMenu/Sprites/AtastriaLogo.png" id="8_12p7m"]
+[ext_resource type="Script" path="res://Scenes/SetMaker/popup_message.gd" id="10_0d1np"]
+[ext_resource type="AudioStream" uid="uid://drsyc7frm38b6" path="res://Scenes/MainMenu/Audio/SFX/click_003.ogg" id="11_bc2l1"]
+[ext_resource type="Script" path="res://Scenes/MainMenu/click.gd" id="12_mhjl4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_86n7b"]
+bg_color = Color(1, 1, 1, 0.858824)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_25s8p"]
+bg_color = Color(0.898039, 0.913725, 0.984314, 0.854902)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pmp5x"]
+bg_color = Color(0.686644, 0.72999, 0.95189, 0.854902)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aflxo"]
+bg_color = Color(1, 1, 1, 0.854902)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ektng"]
+bg_color = Color(0.857937, 0.864402, 0.969191, 0.882353)
+corner_radius_top_right = 50
+corner_radius_bottom_left = 50
+
+[node name="SetMaker" type="Node2D"]
+script = ExtResource("1_jgbic")
+
+[node name="Bg" type="TextureRect" parent="."]
+offset_left = -2958.0
+offset_top = -256.0
+offset_right = 2802.0
+offset_bottom = 2984.0
+texture = ExtResource("2_w2ujs")
+script = ExtResource("3_x3s35")
+
+[node name="ViewSets" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_uiwe7")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ViewSets"]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 99.0
+offset_right = 1897.0
+offset_bottom = 756.0
+
+[node name="SetHolder" type="VBoxContainer" parent="ViewSets/ScrollContainer"]
+layout_mode = 2
+
+[node name="NameSet" type="LineEdit" parent="ViewSets"]
+layout_mode = 0
+offset_left = 141.0
+offset_top = 764.0
+offset_right = 1036.0
+offset_bottom = 859.0
+theme_override_colors/font_placeholder_color = Color(0.663224, 0.711043, 0.935408, 1)
+theme_override_colors/font_outline_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_selected_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_uneditable_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("2_wfcya")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_86n7b")
+placeholder_text = "Enter the name of a new set here!"
+alignment = 1
+
+[node name="CreateSet" type="Button" parent="ViewSets"]
+layout_mode = 0
+offset_left = 1083.0
+offset_top = 770.0
+offset_right = 1770.0
+offset_bottom = 850.0
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_pressed_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("2_wfcya")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxFlat_25s8p")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pmp5x")
+theme_override_styles/normal = SubResource("StyleBoxFlat_aflxo")
+text = "+ Create Set"
+
+[node name="BackToMainMenu" type="Button" parent="ViewSets"]
+layout_mode = 0
+offset_left = 697.0
+offset_top = 895.0
+offset_right = 1189.0
+offset_bottom = 975.0
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_pressed_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("2_wfcya")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxFlat_25s8p")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pmp5x")
+theme_override_styles/normal = SubResource("StyleBoxFlat_aflxo")
+text = "Return to Home"
+
+[node name="EditSets" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_hnnig")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="EditSets"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 93.0
+offset_right = 1905.0
+offset_bottom = 735.0
+
+[node name="CardHolder" type="VBoxContainer" parent="EditSets/ScrollContainer"]
+layout_mode = 2
+
+[node name="CreateFlashcard" type="Button" parent="EditSets"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 799.0
+offset_right = 1786.0
+offset_bottom = 879.0
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_pressed_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("2_wfcya")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxFlat_25s8p")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pmp5x")
+theme_override_styles/normal = SubResource("StyleBoxFlat_aflxo")
+text = "+ New Flashcard"
+
+[node name="BackToView" type="Button" parent="EditSets"]
+layout_mode = 0
+offset_left = 713.0
+offset_top = 897.0
+offset_right = 1205.0
+offset_bottom = 977.0
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_pressed_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("2_wfcya")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxFlat_25s8p")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pmp5x")
+theme_override_styles/normal = SubResource("StyleBoxFlat_aflxo")
+text = "Return to Set List"
+
+[node name="Transition" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("3_xhqvd")
+
+[node name="BlueBG" type="ColorRect" parent="Transition"]
+layout_mode = 0
+offset_left = -10.0
+offset_top = 1086.0
+offset_right = 1912.0
+offset_bottom = 2166.0
+color = Color(0.164706, 0.188235, 0.439216, 1)
+
+[node name="WhiteBG" type="ColorRect" parent="Transition"]
+layout_mode = 0
+offset_left = -10.0
+offset_top = 1086.0
+offset_right = 1926.0
+offset_bottom = 2166.0
+
+[node name="LoadingText" type="Label" parent="Transition"]
+visible = false
+layout_mode = 0
+offset_left = 111.0
+offset_top = 1531.0
+offset_right = 1878.0
+offset_bottom = 1732.0
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("2_wfcya")
+theme_override_font_sizes/font_size = 150
+text = "Loading..."
+horizontal_alignment = 1
+
+[node name="CD" type="Timer" parent="Transition"]
+one_shot = true
+
+[node name="AtastriaLogo" type="Sprite2D" parent="Transition"]
+modulate = Color(0.194545, 0.14208, 0.437632, 1)
+position = Vector2(953, 1565)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("8_12p7m")
+
+[node name="BGM" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_mfmhg")
+volume_db = -80.0
+autoplay = true
+script = ExtResource("5_xyf4m")
+
+[node name="PopupMessage" type="Panel" parent="."]
+offset_left = 380.0
+offset_top = 227.0
+offset_right = 1521.0
+offset_bottom = 655.0
+pivot_offset = Vector2(570, 210)
+theme_override_styles/panel = SubResource("StyleBoxFlat_ektng")
+script = ExtResource("10_0d1np")
+
+[node name="PopupText" type="Label" parent="PopupMessage"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 11.0
+offset_right = 1137.0
+offset_bottom = 418.0
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("2_wfcya")
+theme_override_font_sizes/font_size = 50
+text = "Popup Message"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Close" type="Button" parent="PopupMessage"]
+layout_mode = 0
+offset_left = 1020.0
+offset_top = 15.0
+offset_right = 1112.0
+offset_bottom = 83.0
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_pressed_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("2_wfcya")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxFlat_25s8p")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pmp5x")
+theme_override_styles/normal = SubResource("StyleBoxFlat_aflxo")
+text = "X"
+
+[node name="SFX" type="Node" parent="."]
+
+[node name="Click" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("11_bc2l1")
+volume_db = 15.0
+script = ExtResource("12_mhjl4")
+
+[connection signal="pressed" from="ViewSets/CreateSet" to="." method="_on_create_set_pressed"]
+[connection signal="pressed" from="ViewSets/BackToMainMenu" to="." method="_on_back_to_main_menu_pressed"]
+[connection signal="pressed" from="ViewSets/BackToMainMenu" to="BGM" method="_on_back_to_main_menu_pressed"]
+[connection signal="pressed" from="EditSets/CreateFlashcard" to="." method="_on_create_flashcard_pressed"]
+[connection signal="pressed" from="EditSets/BackToView" to="." method="_on_back_to_view_pressed"]
+[connection signal="timeout" from="Transition/CD" to="." method="_on_cd_timeout"]
+[connection signal="finished" from="BGM" to="BGM" method="_on_finished"]
+[connection signal="pressed" from="PopupMessage/Close" to="PopupMessage" method="_on_close_pressed"]

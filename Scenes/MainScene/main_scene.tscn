@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://csyh1fi44kub7"]
+
+[ext_resource type="PackedScene" uid="uid://phnf0ei1h4fb" path="res://Scenes/PlayerOverworld/PlayerOverworld.tscn" id="1_3b56l"]
+[ext_resource type="Texture2D" uid="uid://dq7m4l7o6f2u" path="res://Scenes/MainScene/Sprites/frame_000_delay-0.1s.png" id="1_jqjpt"]
+
+[node name="MainScene" type="Node2D"]
+
+[node name="Frame000Delay-0_1s" type="Sprite2D" parent="."]
+position = Vector2(757, 447)
+scale = Vector2(5, 5)
+texture = ExtResource("1_jqjpt")
+
+[node name="PlayerOverworld" parent="." instance=ExtResource("1_3b56l")]
+
+[node name="Camera" type="Camera2D" parent="PlayerOverworld"]

@@ -1,0 +1,113 @@
+[gd_scene load_steps=9 format=3 uid="uid://c85uetnuu3xcn"]
+
+[ext_resource type="Script" path="res://Scenes/SetMaker/set_maker.gd" id="1_jgbic"]
+[ext_resource type="Texture2D" uid="uid://bu42b2ellvns4" path="res://Scenes/MainMenu/Sprites/BG.jpg" id="1_s4g7j"]
+[ext_resource type="FontFile" uid="uid://dxsrbg2luv5pt" path="res://Fonts/PlayfairDisplay-VariableFont_wght.ttf" id="2_wfcya"]
+[ext_resource type="Script" path="res://Scenes/MainMenu/transition.gd" id="3_xhqvd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_86n7b"]
+bg_color = Color(1, 1, 1, 0.858824)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_25s8p"]
+bg_color = Color(0.898039, 0.913725, 0.984314, 0.854902)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pmp5x"]
+bg_color = Color(0.686644, 0.72999, 0.95189, 0.854902)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aflxo"]
+bg_color = Color(1, 1, 1, 0.854902)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[node name="SetMaker" type="Node2D"]
+script = ExtResource("1_jgbic")
+
+[node name="Bg" type="Sprite2D" parent="."]
+position = Vector2(939, 307)
+scale = Vector2(0.7796, 0.7796)
+texture = ExtResource("1_s4g7j")
+
+[node name="SetHolder" type="VBoxContainer" parent="."]
+offset_left = 91.0
+offset_top = 21.0
+offset_right = 1825.0
+offset_bottom = 742.0
+
+[node name="NameSet" type="LineEdit" parent="."]
+offset_left = 141.0
+offset_top = 764.0
+offset_right = 1036.0
+offset_bottom = 859.0
+theme_override_colors/font_placeholder_color = Color(0.663224, 0.711043, 0.935408, 1)
+theme_override_colors/font_outline_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_selected_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_uneditable_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("2_wfcya")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_86n7b")
+placeholder_text = "You need to name your set before creating one!"
+alignment = 1
+
+[node name="CreateSet" type="Button" parent="."]
+offset_left = 1083.0
+offset_top = 770.0
+offset_right = 1770.0
+offset_bottom = 850.0
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_pressed_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("2_wfcya")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxFlat_25s8p")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pmp5x")
+theme_override_styles/normal = SubResource("StyleBoxFlat_aflxo")
+text = "+ Create Set"
+
+[node name="Transition" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("3_xhqvd")
+
+[node name="BlueBG" type="ColorRect" parent="Transition"]
+layout_mode = 0
+offset_left = -10.0
+offset_top = 1086.0
+offset_right = 1912.0
+offset_bottom = 2166.0
+color = Color(0.164706, 0.188235, 0.439216, 1)
+
+[node name="WhiteBG" type="ColorRect" parent="Transition"]
+layout_mode = 0
+offset_left = -10.0
+offset_top = 1086.0
+offset_right = 1926.0
+offset_bottom = 2166.0
+
+[node name="LoadingText" type="Label" parent="Transition"]
+offset_left = 111.0
+offset_top = 1531.0
+offset_right = 1878.0
+offset_bottom = 1732.0
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("2_wfcya")
+theme_override_font_sizes/font_size = 150
+text = "Loading..."
+horizontal_alignment = 1
+
+[node name="CD" type="Timer" parent="Transition"]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="pressed" from="CreateSet" to="." method="_on_create_set_pressed"]

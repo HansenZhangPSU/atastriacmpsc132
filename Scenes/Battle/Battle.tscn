@@ -1,0 +1,531 @@
+[gd_scene load_steps=20 format=3 uid="uid://1wmvjthys6qc"]
+
+[ext_resource type="Script" path="res://Scenes/Battle/battle.gd" id="1_7rmpi"]
+[ext_resource type="Texture2D" uid="uid://dmxygu0h7x021" path="res://Scenes/MainMenu/Sprites/724356.png" id="2_yf1vs"]
+[ext_resource type="FontFile" uid="uid://dxsrbg2luv5pt" path="res://Fonts/PlayfairDisplay-VariableFont_wght.ttf" id="3_7atpy"]
+[ext_resource type="Script" path="res://Scenes/MainMenu/bg.gd" id="3_kqen0"]
+[ext_resource type="Script" path="res://Scenes/MainMenu/transition.gd" id="5_eonrl"]
+[ext_resource type="Script" path="res://Scenes/Battle/battle_ui.gd" id="6_teqng"]
+[ext_resource type="Texture2D" uid="uid://brhnx0rumpkj4" path="res://Scenes/MainMenu/Sprites/AtastriaLogo.png" id="7_7xhbr"]
+[ext_resource type="AudioStream" uid="uid://xoul22ik8xt3" path="res://Scenes/Battle/Audio/Music/xi - Oath of Steel.mp3" id="7_ncong"]
+[ext_resource type="Script" path="res://Scenes/Battle/bgm.gd" id="8_1q2fr"]
+[ext_resource type="AudioStream" uid="uid://drsyc7frm38b6" path="res://Scenes/MainMenu/Audio/SFX/click_003.ogg" id="9_7ngob"]
+[ext_resource type="Script" path="res://Scenes/MainMenu/click.gd" id="10_8t2db"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y51jr"]
+bg_color = Color(0.65372, 0.660723, 0.967142, 0.870588)
+corner_radius_top_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tjc61"]
+bg_color = Color(1, 1, 1, 0.870588)
+corner_radius_top_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_67vfr"]
+bg_color = Color(0.898039, 0.913725, 0.984314, 0.854902)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bwmcf"]
+bg_color = Color(0.686644, 0.72999, 0.95189, 0.854902)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_70feg"]
+bg_color = Color(1, 1, 1, 0.854902)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hdlrm"]
+bg_color = Color(1, 1, 1, 0.858824)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ftkh0"]
+bg_color = Color(1, 1, 1, 0.843137)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_glh5t"]
+bg_color = Color(0.0974877, 0.0359068, 0.274504, 1)
+
+[node name="Battle" type="Node2D"]
+script = ExtResource("1_7rmpi")
+
+[node name="Bg" type="TextureRect" parent="."]
+offset_left = -2958.0
+offset_top = -256.0
+offset_right = 2802.0
+offset_bottom = 2984.0
+texture = ExtResource("2_yf1vs")
+script = ExtResource("3_kqen0")
+
+[node name="PickSet" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PickSet"]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 328.0
+offset_right = 1880.0
+offset_bottom = 985.0
+
+[node name="SetHolder" type="VBoxContainer" parent="PickSet/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="InfoPanel" type="Panel" parent="PickSet"]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 140.0
+offset_right = 1775.0
+offset_bottom = 284.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_y51jr")
+
+[node name="Sub" type="Panel" parent="PickSet/InfoPanel"]
+layout_mode = 0
+offset_left = -13.0
+offset_top = -11.0
+offset_right = 1562.0
+offset_bottom = 133.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tjc61")
+
+[node name="InfoLabel" type="Label" parent="PickSet/InfoPanel"]
+layout_mode = 0
+offset_right = 1575.0
+offset_bottom = 146.0
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("3_7atpy")
+theme_override_font_sizes/font_size = 45
+text = "Select a set to use during the battle!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackToMainMenu" type="Button" parent="PickSet"]
+layout_mode = 0
+offset_left = 747.0
+offset_top = 993.0
+offset_right = 1239.0
+offset_bottom = 1073.0
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_pressed_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("3_7atpy")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxFlat_67vfr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bwmcf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_70feg")
+text = "Return to Home"
+
+[node name="BattleUI" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_teqng")
+
+[node name="Question" type="Panel" parent="BattleUI"]
+visible = false
+layout_mode = 0
+offset_left = 198.0
+offset_top = 226.0
+offset_right = 1773.0
+offset_bottom = 697.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tjc61")
+
+[node name="QuestionLabel" type="Label" parent="BattleUI/Question"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 169.0
+offset_right = 1578.0
+offset_bottom = 315.0
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("3_7atpy")
+theme_override_font_sizes/font_size = 45
+text = "Question"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RnRPrompt" type="Panel" parent="BattleUI"]
+visible = false
+layout_mode = 0
+offset_left = 198.0
+offset_top = 226.0
+offset_right = 1773.0
+offset_bottom = 878.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tjc61")
+
+[node name="Recognition" type="Button" parent="BattleUI/RnRPrompt"]
+layout_mode = 0
+offset_left = 146.0
+offset_top = 314.0
+offset_right = 701.0
+offset_bottom = 426.0
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_pressed_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("3_7atpy")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxFlat_67vfr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bwmcf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_70feg")
+text = "RECOGNITION"
+
+[node name="Label" type="Label" parent="BattleUI/RnRPrompt/Recognition"]
+layout_mode = 0
+offset_left = -12.0
+offset_top = 136.0
+offset_right = 553.0
+offset_bottom = 282.0
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("3_7atpy")
+theme_override_font_sizes/font_size = 45
+text = "Easier multiple choice but less damage"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Recall" type="Button" parent="BattleUI/RnRPrompt"]
+layout_mode = 0
+offset_left = 920.0
+offset_top = 317.0
+offset_right = 1475.0
+offset_bottom = 429.0
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_pressed_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("3_7atpy")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxFlat_67vfr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bwmcf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_70feg")
+text = "RECALL"
+
+[node name="Label" type="Label" parent="BattleUI/RnRPrompt/Recall"]
+layout_mode = 0
+offset_left = -12.0
+offset_top = 136.0
+offset_right = 553.0
+offset_bottom = 282.0
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("3_7atpy")
+theme_override_font_sizes/font_size = 45
+text = "Harder typed answer but more damage"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Answers" type="Control" parent="BattleUI"]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Answer1" type="Button" parent="BattleUI/Answers"]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 722.0
+offset_right = 972.0
+offset_bottom = 847.0
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_pressed_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("3_7atpy")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxFlat_67vfr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bwmcf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_70feg")
+text = "Answer 1"
+
+[node name="Answer2" type="Button" parent="BattleUI/Answers"]
+layout_mode = 0
+offset_left = 994.0
+offset_top = 720.0
+offset_right = 1735.0
+offset_bottom = 845.0
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_pressed_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("3_7atpy")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxFlat_67vfr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bwmcf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_70feg")
+text = "Answer 2"
+
+[node name="Answer3" type="Button" parent="BattleUI/Answers"]
+layout_mode = 0
+offset_left = 994.0
+offset_top = 868.0
+offset_right = 1735.0
+offset_bottom = 993.0
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_pressed_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("3_7atpy")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxFlat_67vfr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bwmcf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_70feg")
+text = "Answer 4"
+
+[node name="Answer4" type="Button" parent="BattleUI/Answers"]
+layout_mode = 0
+offset_left = 222.0
+offset_top = 868.0
+offset_right = 963.0
+offset_bottom = 993.0
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_pressed_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("3_7atpy")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxFlat_67vfr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bwmcf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_70feg")
+text = "Answer 3"
+
+[node name="TypeAnswer" type="LineEdit" parent="BattleUI"]
+visible = false
+layout_mode = 0
+offset_left = 238.0
+offset_top = 718.0
+offset_right = 1758.0
+offset_bottom = 856.0
+theme_override_colors/font_placeholder_color = Color(0.663224, 0.711043, 0.935408, 1)
+theme_override_colors/font_outline_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_selected_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_uneditable_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("3_7atpy")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_hdlrm")
+placeholder_text = "Type here! Press [Enter] to submit answer"
+alignment = 1
+
+[node name="MyHP" type="ProgressBar" parent="BattleUI"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 95.0
+offset_right = 955.0
+offset_bottom = 148.0
+theme_override_styles/background = SubResource("StyleBoxFlat_ftkh0")
+theme_override_styles/fill = SubResource("StyleBoxFlat_glh5t")
+value = 100.0
+
+[node name="Label" type="Label" parent="BattleUI/MyHP"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -102.0
+offset_right = 575.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("3_7atpy")
+theme_override_font_sizes/font_size = 45
+text = "You"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="OtherHP" type="ProgressBar" parent="BattleUI"]
+layout_mode = 0
+offset_left = 975.0
+offset_top = 94.0
+offset_right = 1913.0
+offset_bottom = 147.0
+theme_override_styles/background = SubResource("StyleBoxFlat_ftkh0")
+theme_override_styles/fill = SubResource("StyleBoxFlat_glh5t")
+value = 100.0
+
+[node name="Label" type="Label" parent="BattleUI/OtherHP"]
+layout_mode = 0
+offset_left = 384.0
+offset_top = -96.0
+offset_right = 949.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("3_7atpy")
+theme_override_font_sizes/font_size = 45
+text = "Opponent"
+horizontal_alignment = 2
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="AdvanceTurn" type="Timer" parent="BattleUI"]
+wait_time = 2.0
+one_shot = true
+
+[node name="ResultsScreen" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ResultsPanel" type="Panel" parent="ResultsScreen"]
+layout_mode = 0
+offset_left = 195.0
+offset_top = 85.0
+offset_right = 1770.0
+offset_bottom = 948.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tjc61")
+
+[node name="Header" type="Label" parent="ResultsScreen/ResultsPanel"]
+layout_mode = 0
+offset_left = -14.0
+offset_top = 128.0
+offset_right = 1561.0
+offset_bottom = 329.0
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("3_7atpy")
+theme_override_font_sizes/font_size = 150
+text = "Battle Won!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackToMainMenu" type="Button" parent="ResultsScreen/ResultsPanel"]
+layout_mode = 0
+offset_left = 548.0
+offset_top = 515.0
+offset_right = 1040.0
+offset_bottom = 595.0
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_pressed_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("3_7atpy")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxFlat_67vfr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bwmcf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_70feg")
+text = "Return to Home"
+
+[node name="PlayAgain" type="Button" parent="ResultsScreen/ResultsPanel"]
+layout_mode = 0
+offset_left = 545.0
+offset_top = 363.0
+offset_right = 1037.0
+offset_bottom = 443.0
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_pressed_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("3_7atpy")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxFlat_67vfr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bwmcf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_70feg")
+text = "Again!"
+
+[node name="Transition" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("5_eonrl")
+
+[node name="BlueBG" type="ColorRect" parent="Transition"]
+layout_mode = 0
+offset_left = -10.0
+offset_top = 1086.0
+offset_right = 1912.0
+offset_bottom = 2166.0
+color = Color(0.164706, 0.188235, 0.439216, 1)
+
+[node name="WhiteBG" type="ColorRect" parent="Transition"]
+layout_mode = 0
+offset_left = -10.0
+offset_top = 1086.0
+offset_right = 1926.0
+offset_bottom = 2166.0
+
+[node name="LoadingText" type="Label" parent="Transition"]
+visible = false
+layout_mode = 0
+offset_left = 111.0
+offset_top = 1531.0
+offset_right = 1878.0
+offset_bottom = 1732.0
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("3_7atpy")
+theme_override_font_sizes/font_size = 150
+text = "Loading..."
+horizontal_alignment = 1
+
+[node name="CD" type="Timer" parent="Transition"]
+one_shot = true
+
+[node name="AtastriaLogo" type="Sprite2D" parent="Transition"]
+modulate = Color(0.194545, 0.14208, 0.437632, 1)
+position = Vector2(953, 1565)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("7_7xhbr")
+
+[node name="BGM" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_ncong")
+volume_db = -80.0
+autoplay = true
+script = ExtResource("8_1q2fr")
+
+[node name="SFX" type="Node" parent="."]
+
+[node name="Click" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("9_7ngob")
+volume_db = 15.0
+script = ExtResource("10_8t2db")
+
+[connection signal="pressed" from="PickSet/BackToMainMenu" to="." method="_on_back_to_main_menu_pressed"]
+[connection signal="pressed" from="PickSet/BackToMainMenu" to="BGM" method="_on_back_to_main_menu_pressed"]
+[connection signal="pressed" from="BattleUI/RnRPrompt/Recognition" to="BattleUI" method="_on_recognition_pressed"]
+[connection signal="pressed" from="BattleUI/RnRPrompt/Recall" to="BattleUI" method="_on_recall_pressed"]
+[connection signal="pressed" from="BattleUI/Answers/Answer1" to="BattleUI" method="_on_answer_1_pressed"]
+[connection signal="pressed" from="BattleUI/Answers/Answer2" to="BattleUI" method="_on_answer_2_pressed"]
+[connection signal="pressed" from="BattleUI/Answers/Answer3" to="BattleUI" method="_on_answer_3_pressed"]
+[connection signal="pressed" from="BattleUI/Answers/Answer4" to="BattleUI" method="_on_answer_4_pressed"]
+[connection signal="text_submitted" from="BattleUI/TypeAnswer" to="BattleUI" method="_on_type_answer_text_submitted"]
+[connection signal="timeout" from="BattleUI/AdvanceTurn" to="BattleUI" method="_on_advance_turn_timeout"]
+[connection signal="pressed" from="ResultsScreen/ResultsPanel/BackToMainMenu" to="." method="_on_back_to_main_menu_pressed"]
+[connection signal="pressed" from="ResultsScreen/ResultsPanel/BackToMainMenu" to="BGM" method="_on_back_to_main_menu_pressed"]
+[connection signal="pressed" from="ResultsScreen/ResultsPanel/PlayAgain" to="." method="_on_play_again_pressed"]
+[connection signal="pressed" from="ResultsScreen/ResultsPanel/PlayAgain" to="BGM" method="_on_play_again_pressed"]
+[connection signal="timeout" from="Transition/CD" to="." method="_on_cd_timeout"]
+[connection signal="finished" from="BGM" to="BGM" method="_on_finished"]

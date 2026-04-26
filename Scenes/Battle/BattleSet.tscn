@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://brwrcnsxjwc58"]
+
+[ext_resource type="FontFile" uid="uid://dxsrbg2luv5pt" path="res://Fonts/PlayfairDisplay-VariableFont_wght.ttf" id="1_12k6w"]
+[ext_resource type="Script" path="res://Scenes/Battle/battle_set.gd" id="2_7ps3i"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_odjbe"]
+bg_color = Color(0.898039, 0.913725, 0.984314, 0.854902)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vgkbb"]
+bg_color = Color(0.686275, 0.729412, 0.952941, 0.854902)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qg3m6"]
+bg_color = Color(1, 1, 1, 0.847059)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="BattleSet" type="Button"]
+custom_minimum_size = Vector2(0, 100)
+offset_right = 1256.0
+offset_bottom = 100.0
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_pressed_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_focus_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_colors/font_color = Color(0.164706, 0.188235, 0.439216, 1)
+theme_override_fonts/font = ExtResource("1_12k6w")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/hover = SubResource("StyleBoxFlat_odjbe")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_vgkbb")
+theme_override_styles/normal = SubResource("StyleBoxFlat_qg3m6")
+text = "Set Name"
+script = ExtResource("2_7ps3i")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

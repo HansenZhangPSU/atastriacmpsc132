@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://biq7h1nx61ysq"
+path="res://.godot/imported/Mitsukiyo - Yuujou Record.mp3-76c73b62ef1fcf48736434cda0e22dec.mp3str"
+
+[deps]
+
+source_file="res://Scenes/SetMaker/Audio/Music/Mitsukiyo - Yuujou Record.mp3"
+dest_files=["res://.godot/imported/Mitsukiyo - Yuujou Record.mp3-76c73b62ef1fcf48736434cda0e22dec.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
