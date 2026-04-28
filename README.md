@@ -8,4 +8,4 @@ Download the [latest version of Godot](https://godotengine.org/)
 Click "Scan" on the folder that contains Atastria's source code.
 Open Atastria.
 
-# Memento Discere
+### Memento Discere
